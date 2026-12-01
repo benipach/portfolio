@@ -14,13 +14,13 @@ function writeStorage(key, value) {
    i18n — Language switching (no page reload)
    ════════════════════════════════════════════════ */
 
-var currentLang = TRANSLATIONS[readStorage('lang')] ? readStorage('lang') : 'en';
+/* The script in <head> already picked it */
+var currentLang = document.documentElement.lang;
 
 function applyLang(lang) {
   var t = TRANSLATIONS[lang];
   if (!t) return;
   currentLang = lang;
-  writeStorage('lang', lang);
 
   /* <html> lang attribute */
   document.documentElement.lang = t.htmlLang;
@@ -466,6 +466,8 @@ requestAnimationFrame(function() {
 
 document.querySelectorAll('.lang-opt').forEach(function(btn) {
   btn.addEventListener('click', function() {
+    /* Only a click is saved: without one, the browser's language keeps deciding */
+    writeStorage('lang-choice', btn.dataset.lang);
     if (btn.dataset.lang !== currentLang) applyLang(btn.dataset.lang);
   });
 });

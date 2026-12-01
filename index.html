@@ -34,15 +34,23 @@
         if (localStorage.getItem('theme') === 'dark') {
           root.classList.add('dark');
         }
-        // The HTML is in English. If the visitor chose Spanish, hide the page until
-        // main.js translates it, so the English text doesn't flash first.
-        // (Safety net: show it anyway after a moment, in case main.js fails to load.)
-        if (localStorage.getItem('lang') === 'es') {
-          root.lang = 'es';
-          root.classList.add('i18n-pending');
-          setTimeout(function() { root.classList.remove('i18n-pending'); }, 1500);
-        }
       } catch (e) {}
+
+      // Language: the one the visitor picked with the EN/ES switch. If they never did,
+      // Spanish when it's their browser's main language, English otherwise.
+      var choice = null;
+      try { choice = localStorage.getItem('lang-choice'); } catch (e) {}
+      var preferred = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      var lang = choice === 'es' || choice === 'en' ? choice : (/^es(-|$)/i.test(preferred) ? 'es' : 'en');
+      root.lang = lang; // main.js reads it from here
+
+      // The HTML is in English. In Spanish, hide the page until main.js translates it,
+      // so the English text doesn't flash first.
+      // (Safety net: show it anyway after a moment, in case main.js fails to load.)
+      if (lang === 'es') {
+        root.classList.add('i18n-pending');
+        setTimeout(function() { root.classList.remove('i18n-pending'); }, 1500);
+      }
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
