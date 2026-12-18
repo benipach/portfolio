@@ -140,7 +140,7 @@ function updateDurations(t) {
       el.textContent = parts.join(' ');
     }
 
-    /* Once the end date has passed, hide the "In progress" / "Current" chip */
+    /* Once the end date has passed, hide the "Current" chip */
     var item = el.closest('.cv-item');
     var status = item && item.querySelector('.cv-status');
     if (status) status.hidden = toMonths(el.getAttribute('data-end')) < currentMonth;
